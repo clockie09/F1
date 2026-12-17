@@ -14,30 +14,55 @@ FORMULA1_CAR_IMAGE_URL = (
     "APEX_MOVIE_F1CAR.jpg/1280px-APEX_MOVIE_F1CAR.jpg"
 )
 
-# Max Verstappen's 2027 commitment is confirmed by Red Bull Racing through 2028.
-# The portrait is by Steffen Prößdorf and licensed CC BY-SA 4.0 on Wikimedia Commons.
 DRIVER_PROFILES = [
-    {
-        "name": "Max Verstappen",
-        "team": "Red Bull Racing",
-        "detail": "Dutch Formula 1 driver and four-time World Champion.",
-        "commitment": "Confirmed with Red Bull Racing through the end of 2028.",
-        "profileUrl": "https://www.formula1.com/en/drivers/max-verstappen",
-        "confirmationUrl": "https://www.redbullracing.com/int-en/max-verstappen-signs-contract-extension?output=1",
-        "photo": "max-verstappen.jpg",
-        "photoUrl": (
-            "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/"
-            "2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_"
-            "STP_3973_by_Stepro_%28portrait_cropped%29.jpg/500px-"
-            "2024-08-25_Motorsport%2C_Formel_1%2C_Gro%C3%9Fer_Preis_der_Niederlande_2024_"
-            "STP_3973_by_Stepro_%28portrait_cropped%29.jpg"
-        ),
-        "photoAlt": "Max Verstappen at the 2024 Dutch Grand Prix",
-        "photoCredit": "Steffen Prößdorf",
-        "photoCreditUrl": "https://commons.wikimedia.org/wiki/File:2024-08-25_Motorsport,_Formel_1,_Gro%C3%9Fer_Preis_der_Niederlande_2024_STP_3973_by_Stepro_(portrait_cropped).jpg",
-        "photoLicenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    },
+    {"name": "George Russell", "team": "Mercedes", "profileUrl": "https://www.formula1.com/en/drivers/george-russell", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/georus01/2026mercedesgeorus01right.webp", "photoAlt": "George Russell, Mercedes"},
+    {"name": "Kimi Antonelli", "team": "Mercedes", "profileUrl": "https://www.formula1.com/en/drivers/kimi-antonelli", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mercedes/andant01/2026mercedesandant01right.webp", "photoAlt": "Kimi Antonelli, Mercedes"},
+    {"name": "Charles Leclerc", "team": "Ferrari", "profileUrl": "https://www.formula1.com/en/drivers/charles-leclerc", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/chalec01/2026ferrarichalec01right.webp", "photoAlt": "Charles Leclerc, Ferrari"},
+    {"name": "Lewis Hamilton", "team": "Ferrari", "profileUrl": "https://www.formula1.com/en/drivers/lewis-hamilton", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/ferrari/lewham01/2026ferrarilewham01right.webp", "photoAlt": "Lewis Hamilton, Ferrari"},
+    {"name": "Max Verstappen", "team": "Red Bull Racing", "profileUrl": "https://www.formula1.com/en/drivers/max-verstappen", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/maxver01/2026redbullracingmaxver01right.webp", "photoAlt": "Max Verstappen, Red Bull Racing"},
+    {"name": "Isack Hadjar", "team": "Red Bull Racing", "profileUrl": "https://www.formula1.com/en/drivers/isack-hadjar", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/redbullracing/isahad01/2026redbullracingisahad01right.webp", "photoAlt": "Isack Hadjar, Red Bull Racing"},
+    {"name": "Lando Norris", "team": "McLaren", "profileUrl": "https://www.formula1.com/en/drivers/lando-norris", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/lannor01/2026mclarenlannor01right.webp", "photoAlt": "Lando Norris, McLaren"},
+    {"name": "Oscar Piastri", "team": "McLaren", "profileUrl": "https://www.formula1.com/en/drivers/oscar-piastri", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/mclaren/oscpia01/2026mclarenoscpia01right.webp", "photoAlt": "Oscar Piastri, McLaren"},
+    {"name": "Liam Lawson", "team": "Racing Bulls", "profileUrl": "https://www.formula1.com/en/drivers/liam-lawson", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/lialaw01/2026racingbullslialaw01right.webp", "photoAlt": "Liam Lawson, Racing Bulls"},
+    {"name": "Arvid Lindblad", "team": "Racing Bulls", "profileUrl": "https://www.formula1.com/en/drivers/arvid-lindblad", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/racingbulls/arvlin01/2026racingbullsarvlin01right.webp", "photoAlt": "Arvid Lindblad, Racing Bulls"},
+    {"name": "Pierre Gasly", "team": "Alpine", "profileUrl": "https://www.formula1.com/en/drivers/pierre-gasly", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/piegas01/2026alpinepiegas01right.webp", "photoAlt": "Pierre Gasly, Alpine"},
+    {"name": "Franco Colapinto", "team": "Alpine", "profileUrl": "https://www.formula1.com/en/drivers/franco-colapinto", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/alpine/fracol01/2026alpinefracol01right.webp", "photoAlt": "Franco Colapinto, Alpine"},
+    {"name": "Oliver Bearman", "team": "Haas F1 Team", "profileUrl": "https://www.formula1.com/en/drivers/oliver-bearman", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/olibea01/2026haasf1teamolibea01right.webp", "photoAlt": "Oliver Bearman, Haas F1 Team"},
+    {"name": "Rafael Camara", "team": "Haas F1 Team", "profileUrl": "https://www.formula1.com/en/drivers/rafael-camara", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/haasf1team/rafcam01/2026haasf1teamrafcam01right.webp", "photoAlt": "Rafael Camara, Haas F1 Team"},
+    {"name": "Nico Hulkenberg", "team": "Audi", "profileUrl": "https://www.formula1.com/en/drivers/nico-hulkenberg", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/nichul01/2026audinichul01right.webp", "photoAlt": "Nico Hulkenberg, Audi"},
+    {"name": "Gabriel Bortoleto", "team": "Audi", "profileUrl": "https://www.formula1.com/en/drivers/gabriel-bortoleto", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/audi/gabbor01/2026audigabbor01right.webp", "photoAlt": "Gabriel Bortoleto, Audi"},
+    {"name": "Carlos Sainz", "team": "Williams", "profileUrl": "https://www.formula1.com/en/drivers/carlos-sainz", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/williams/carsai01/2026williamscarsai01right.webp", "photoAlt": "Carlos Sainz, Williams"},
+    {"name": "Alexander Albon", "team": "Williams", "profileUrl": "https://www.formula1.com/en/drivers/alexander-albon", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/williams/alealb01/2026williamsalealb01right.webp", "photoAlt": "Alexander Albon, Williams"},
+    {"name": "Fernando Alonso", "team": "Aston Martin", "profileUrl": "https://www.formula1.com/en/drivers/fernando-alonso", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/astonmartin/feralo01/2026astonmartinferalo01right.webp", "photoAlt": "Fernando Alonso, Aston Martin"},
+    {"name": "Lance Stroll", "team": "Aston Martin", "profileUrl": "https://www.formula1.com/en/drivers/lance-stroll", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/astonmartin/lanstr01/2026astonmartinlanstr01right.webp", "photoAlt": "Lance Stroll, Aston Martin"},
+    {"name": "Sergio Perez", "team": "Cadillac", "profileUrl": "https://www.formula1.com/en/drivers/sergio-perez", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/cadillac/serper01/2026cadillacserper01right.webp", "photoAlt": "Sergio Perez, Cadillac"},
+    {"name": "Valtteri Bottas", "team": "Cadillac", "profileUrl": "https://www.formula1.com/en/drivers/valtteri-bottas", "photo": "https://media.formula1.com/image/upload/c_lfill,w_440/q_auto/d_common:f1:2026:fallback:driver:2026fallbackdriverright.webp/v1740000001/common/f1/2026/cadillac/valbot01/2026cadillacvalbot01right.webp", "photoAlt": "Valtteri Bottas, Cadillac"},
 ]
+
+DRIVER_STATS_2026 = {
+    "George Russell": {"appearances": 23, "finishes": 20, "wins": 3},
+    "Kimi Antonelli": {"appearances": 23, "finishes": 22, "wins": 10},
+    "Charles Leclerc": {"appearances": 23, "finishes": 20, "wins": 1},
+    "Lewis Hamilton": {"appearances": 23, "finishes": 22, "wins": 1},
+    "Max Verstappen": {"appearances": 23, "finishes": 19, "wins": 5},
+    "Isack Hadjar": {"appearances": 20, "finishes": 18, "wins": 0},
+    "Lando Norris": {"appearances": 23, "finishes": 19, "wins": 3},
+    "Oscar Piastri": {"appearances": 23, "finishes": 20, "wins": 0},
+    "Liam Lawson": {"appearances": 23, "finishes": 22, "wins": 0},
+    "Arvid Lindblad": {"appearances": 23, "finishes": 18, "wins": 0},
+    "Pierre Gasly": {"appearances": 23, "finishes": 21, "wins": 0},
+    "Franco Colapinto": {"appearances": 23, "finishes": 20, "wins": 0},
+    "Oliver Bearman": {"appearances": 23, "finishes": 17, "wins": 0},
+    "Rafael Camara": {"appearances": 4, "finishes": 4, "wins": 0},
+    "Nico Hulkenberg": {"appearances": 23, "finishes": 19, "wins": 0},
+    "Gabriel Bortoleto": {"appearances": 23, "finishes": 20, "wins": 0},
+    "Carlos Sainz": {"appearances": 23, "finishes": 20, "wins": 0},
+    "Alexander Albon": {"appearances": 23, "finishes": 14, "wins": 0},
+    "Fernando Alonso": {"appearances": 23, "finishes": 14, "wins": 0},
+    "Lance Stroll": {"appearances": 23, "finishes": 8, "wins": 0},
+    "Sergio Perez": {"appearances": 23, "finishes": 17, "wins": 0},
+    "Valtteri Bottas": {"appearances": 23, "finishes": 11, "wins": 0},
+}
 
 # Race weekends and race-session UTC start times from the official 2027 F1 calendar.
 # The browser converts each start time to the circuit's local time zone.
@@ -150,7 +175,63 @@ APP_HTML = """<!doctype html>
     .content-card h2 { margin: 10px 0; }
     .content-card p { margin: 8px 0; }
     .content-card a, .calendar-intro a { color: var(--red-text); }
-    .driver-photo { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; }
+    .driver-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 6px;
+    }
+    .driver-card {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .driver-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .driver-card.champion {
+      border-color: #d6ad45;
+      background: linear-gradient(145deg, #332b17, var(--panel) 62%);
+      box-shadow: 0 0 0 1px rgba(214, 173, 69, .35);
+    }
+    .champion-trophy {
+      padding: 4px 10px;
+      border: 1px solid #d6ad45;
+      border-radius: 999px;
+      background: #4a3b18;
+      color: #ffe08a;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .driver-card h2 { min-height: 3em; }
+    .driver-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .driver-stats div {
+      padding: 8px 4px;
+      border-radius: 6px;
+      background: #25272d;
+      text-align: center;
+    }
+    .driver-stats dt { color: var(--muted); font-size: .72rem; }
+    .driver-stats dd { margin: 2px 0 0; font-size: 1.2rem; font-weight: 800; }
+    .circuit-map {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: contain;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      background: #f5f5f5;
+      padding: 10px;
+    }
     .photo-credit { font-size: .8rem; }
     footer { width: min(1050px, 92%); margin: 45px auto 24px; color: var(--muted); font-size: .85rem; }
   </style>
@@ -165,7 +246,6 @@ APP_HTML = """<!doctype html>
   <!-- Main heading and the section buttons stay visible while the content changes. -->
   <main>
     <section class="hero">
-      <div class="badge">Your motorsport weekend starts here</div>
       <h1>Beyond<br><span>The Grid</span></h1>
       <p>Explore the strategy, circuits, and stories behind every race.</p>
     </section>
@@ -174,7 +254,6 @@ APP_HTML = """<!doctype html>
     <nav class="tabs" aria-label="Dashboard sections">
       <button data-section="calendar" aria-pressed="true">2027 calendar</button>
       <button data-section="drivers" aria-pressed="false">Drivers</button>
-      <button data-section="circuit" aria-pressed="false">Circuit notes</button>
       <button data-section="news" aria-pressed="false">F1 news</button>
     </nav>
 
@@ -194,6 +273,33 @@ APP_HTML = """<!doctype html>
     const f1News = __F1_NEWS_JSON__;
     const calendarEvents = __CALENDAR_JSON__;
     const driverProfiles = __DRIVER_PROFILES_JSON__;
+    const driverStats = __DRIVER_STATS_2026_JSON__;
+    const circuitMaps = {
+      1: "2027tracksakhirdetailed",
+      2: "2027trackjeddahdetailed",
+      3: "2027trackmelbournedetailed",
+      4: "2027tracksuzukadetailed",
+      5: "2027trackshanghaidetailed",
+      6: "2027trackmiamidetailed",
+      7: "2027trackmontrealdetailed",
+      8: "2027trackmontecarlodetailed",
+      9: "2027trackalgarveinternationalcircuitdetailed",
+      10: "2027tracksilverstonedetailed",
+      11: "2027trackspielbergdetailed",
+      12: "2027trackspafrancorchampsdetailed",
+      13: "2027trackhungaroringdetailed",
+      14: "2027trackmonzadetailed",
+      15: "2027trackmadringdetailed",
+      16: "2027trackbakudetailed",
+      17: "2027trackistanbuldetailed",
+      18: "2027tracksingaporedetailed",
+      19: "2027trackaustindetailed",
+      20: "2027trackmexicocitydetailed",
+      21: "2027trackinterlagosdetailed",
+      22: "2027tracklasvegasdetailed",
+      23: "2027tracklusaildetailed",
+      24: "2027trackyasmarinadetailed"
+    };
 
     const content = document.querySelector("#content");
     const buttons = document.querySelectorAll("[data-section]");
@@ -268,7 +374,7 @@ APP_HTML = """<!doctype html>
       wrapper.append(intro);
 
       calendarEvents.forEach(event => {
-        wrapper.append(createCard(
+        const card = createCard(
           `Round ${event.round}`,
           event.name,
           [
@@ -278,7 +384,16 @@ APP_HTML = """<!doctype html>
           ],
           event.url,
           "Event details"
-        ));
+        );
+        if (circuitMaps[event.round]) {
+          const map = document.createElement("img");
+          map.className = "circuit-map";
+          map.src = `https://media.formula1.com/image/upload/c_fit,h_704/q_auto/v1740000001/common/f1/2027/track/${circuitMaps[event.round]}.webp`;
+          map.alt = `Circuit map for ${event.location}`;
+          map.loading = "lazy";
+          card.prepend(map);
+        }
+        wrapper.append(card);
       });
 
       return wrapper;
@@ -288,57 +403,68 @@ APP_HTML = """<!doctype html>
       const wrapper = createGrid();
       const intro = document.createElement("p");
       intro.className = "calendar-intro";
-      intro.textContent = "The complete 2027 grid has not been published. Only publicly confirmed 2027 commitments are listed; this section is incomplete.";
+      intro.append(
+        "2026 Formula 1 driver line-up and race stats. Finishes count classified race results; DNFs are excluded. ",
+        createExternalLink(
+          "https://www.formula1.com/en/results/2026/drivers",
+          "Official 2026 driver results"
+        )
+      );
       wrapper.append(intro);
 
       driverProfiles.forEach(driver => {
         const card = document.createElement("article");
-        card.className = "card accent content-card";
+        card.className = "card accent content-card driver-card";
+        const cardHeader = document.createElement("div");
+        cardHeader.className = "driver-card-header";
 
         const image = document.createElement("img");
         image.className = "driver-photo";
-        image.src = driver.photo;
+        image.src = driver.photo.replace("c_lfill,w_440", "c_fill,w_440,h_550,g_face");
         image.alt = driver.photoAlt;
         image.loading = "lazy";
 
         const badge = document.createElement("div");
         badge.className = "badge";
         badge.textContent = driver.team;
+        cardHeader.append(badge);
+
+        if (driver.name === "Kimi Antonelli") {
+          card.classList.add("champion");
+          const trophy = document.createElement("span");
+          trophy.className = "champion-trophy";
+          trophy.setAttribute("role", "img");
+          trophy.setAttribute("aria-label", "2026 championship position 1");
+          trophy.textContent = "🏆 1";
+          cardHeader.append(trophy);
+        }
 
         const title = document.createElement("h2");
         title.textContent = driver.name;
 
-        const details = document.createElement("p");
-        details.textContent = driver.detail;
-
-        const commitment = document.createElement("p");
-        commitment.textContent = driver.commitment;
+        const stats = driverStats[driver.name];
+        const statsList = document.createElement("dl");
+        statsList.className = "driver-stats";
+        [
+          ["Appearances", stats.appearances],
+          ["Finishes", stats.finishes],
+          ["Wins", stats.wins]
+        ].forEach(([label, value]) => {
+          const item = document.createElement("div");
+          const term = document.createElement("dt");
+          term.textContent = label;
+          const description = document.createElement("dd");
+          description.textContent = value;
+          item.append(term, description);
+          statsList.append(item);
+        });
 
         const profileLink = createExternalLink(driver.profileUrl, "Official driver profile");
-        const confirmationLink = createExternalLink(
-          driver.confirmationUrl,
-          "Contract confirmation"
-        );
-        const photoCredit = document.createElement("p");
-        photoCredit.className = "photo-credit";
-        photoCredit.append("Photo by ");
-        photoCredit.append(createExternalLink(driver.photoCreditUrl, driver.photoCredit));
-        photoCredit.append(" · ");
-        photoCredit.append(createExternalLink(driver.photoLicenseUrl, "CC BY-SA 4.0"));
-
-        card.append(image, badge, title, details, commitment, profileLink, confirmationLink, photoCredit);
+        card.append(cardHeader, image, title, statsList, profileLink);
         wrapper.append(card);
       });
 
       return wrapper;
-    }
-
-    function renderCircuitNotes() {
-      return createGrid(createCard(
-        "Trackside notebook",
-        "Every corner tells a story.",
-        ["Look for the heavy braking zones, traction-limited exits, and overtaking opportunities. Circuit details can be added here for each event."]
-      ));
     }
 
     // Create news cards with text nodes so headline text is not interpreted as HTML.
@@ -356,7 +482,6 @@ APP_HTML = """<!doctype html>
     const sectionRenderers = {
       calendar: renderCalendar,
       drivers: renderDrivers,
-      circuit: renderCircuitNotes,
       news: renderNews
     };
 
@@ -468,6 +593,7 @@ def build_app_html(news):
         APP_HTML.replace("__F1_NEWS_JSON__", serialize_for_javascript(news))
         .replace("__CALENDAR_JSON__", serialize_for_javascript(CALENDAR_EVENTS))
         .replace("__DRIVER_PROFILES_JSON__", serialize_for_javascript(DRIVER_PROFILES))
+        .replace("__DRIVER_STATS_2026_JSON__", serialize_for_javascript(DRIVER_STATS_2026))
     )
 
 
@@ -534,13 +660,6 @@ def main():
         FORMULA1_CAR_IMAGE_URL,
         "Formula One car background",
     )
-    for driver in DRIVER_PROFILES:
-        ensure_jpeg_asset(
-            output_dir,
-            driver["photo"],
-            driver["photoUrl"],
-            f"driver portrait ({driver['name']})",
-        )
     try:
         app_file.write_text(build_app_html(news), encoding="utf-8")
     except OSError:
