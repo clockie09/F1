@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond The Grid - Accessibility Review</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #43515e;
+      --line: #c4cbd2;
+      --panel: #f3f6f8;
+      --link: #0756a5;
+      --pass: #14532d;
+      --fail: #8a1c13;
+      --note: #654300;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    a { color: var(--link); }
+    a:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      padding: .5rem;
+      background: #fff;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 1; }
+    header, main, footer { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    header { padding-block: 2rem 1rem; }
+    main { padding-bottom: 3rem; }
+    h1 { margin-block: .2rem .7rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    h2 { margin-top: 2rem; }
+    .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .summary, .note { padding: 1rem; border-left: .3rem solid #384b5c; background: var(--panel); }
+    .status { font-weight: 800; white-space: nowrap; }
+    .pass { color: var(--pass); }
+    .fail { color: var(--fail); }
+    .partial { color: var(--note); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { padding: .75rem 0; text-align: left; font-weight: 700; }
+    th, td { padding: .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--panel); }
+    code { overflow-wrap: anywhere; }
+    footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+    @media print {
+      a { color: inherit; }
+      .skip-link, nav { display: none; }
+      header, main, footer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header>
+    <p class="eyebrow">Beyond The Grid</p>
+    <h1>Accessibility review</h1>
+    <p>Targeted browser checks against selected WCAG 2.2 AA requirements.</p>
+    <nav aria-label="Related project pages">
+      <a href="beyond_the_grid/index.html">Open the app</a> |
+      <a href="playwright-tests.js">View Playwright test code</a> |
+      <a href="test-report.html">Read all test results</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="conclusion-heading">
+      <h2 id="conclusion-heading">Conclusion</h2>
+      <p class="summary">The targeted checks below passed after fixing two sampled contrast failures. This is a limited browser-based review, not a full WCAG 2.2 AA conformance audit or certification.</p>
+    </section>
+
+    <section aria-labelledby="method-heading">
+      <h2 id="method-heading">Method</h2>
+      <p>Checks were performed in the local browser preview at <code>http://127.0.0.1:8765/</code> using the saved <a href="playwright-tests.js">Playwright test suite</a>, keyboard interaction, DOM and computed-style inspection, and a 320 CSS-pixel viewport. Contrast ratios were calculated from the rendered CSS foreground and opaque card/button backgrounds using the WCAG relative-luminance formula.</p>
+      <p class="note">No screen reader, third-party accessibility scanner, or human assistive-technology test was used. The result should be treated as evidence for the checks listed here only.</p>
+    </section>
+
+    <section aria-labelledby="checks-heading">
+      <h2 id="checks-heading">Checks and findings</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Observed checks, mapped to relevant WCAG 2.2 criteria where applicable</caption>
+          <thead>
+            <tr>
+              <th scope="col">Area / criterion</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence and boundaries</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Page language and title</th>
+              <td class="status pass">PASS</td>
+              <td>The document declares English with <code>lang="en"</code> and has the title “Beyond the Grid”.</td>
+            </tr>
+            <tr>
+              <th scope="row">Structure and landmarks (1.3.1)</th>
+              <td class="status pass">PASS - CHECKED</td>
+              <td>The page has a main landmark, a navigation landmark with an accessible label, one H1, and H2 headings for rendered cards. This check covers the inspected page structure.</td>
+            </tr>
+            <tr>
+              <th scope="row">Keyboard operation (2.1.1)</th>
+              <td class="status pass">PASS - TESTED CONTROLS</td>
+              <td>Keyboard Enter selected “Drivers” and Space selected “Circuit notes”; the relevant <code>aria-pressed</code> state changed. Other browser and assistive-technology combinations were not tested.</td>
+            </tr>
+            <tr>
+              <th scope="row">Visible keyboard focus (2.4.7)</th>
+              <td class="status pass">PASS - PRESENCE CHECKED</td>
+              <td>A keyboard-focused navigation button matched <code>:focus-visible</code>. Focus-indicator contrast and whether focus could be obscured in every layout were not measured.</td>
+            </tr>
+            <tr>
+              <th scope="row">Link purpose and accessible names (2.4.4)</th>
+              <td class="status pass">PASS - CHECKED</td>
+              <td>Calendar links have names combining the action and race title; driver profile, contract, and photo-credit links have descriptive visible text. Links opening a new tab use <code>rel="noopener noreferrer"</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Names, roles, and states (4.1.2)</th>
+              <td class="status pass">PASS - CHECKED</td>
+              <td>The four native navigation buttons have visible names and <code>aria-pressed</code> states. A named navigation landmark is present.</td>
+            </tr>
+            <tr>
+              <th scope="row">Driver portrait text alternative (1.1.1)</th>
+              <td class="status pass">PASS - CHECKED</td>
+              <td>The confirmed driver portrait loaded and has alternative text identifying Max Verstappen and the 2024 Dutch Grand Prix. This covers the one profile currently listed, not future driver images.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dynamic content announcement (4.1.3)</th>
+              <td class="status partial">PARTIAL</td>
+              <td>The changing content section declares <code>aria-live="polite"</code>. Actual announcement behavior was not verified with a screen reader.</td>
+            </tr>
+            <tr>
+              <th scope="row">Text contrast (1.4.3)</th>
+              <td class="status pass">PASS - SAMPLED</td>
+              <td>After the update, card links measured 5.98:1 on the opaque card background; selected and hovered buttons measured 5.80:1. Before the fix, the same sampled pairs measured 4.49:1 and 3.45:1, respectively, below the 4.5:1 normal-text threshold. Colors were adjusted and both samples passed on retest.</td>
+            </tr>
+            <tr>
+              <th scope="row">Reflow (1.4.10)</th>
+              <td class="status pass">PASS - ONE WIDTH</td>
+              <td>At a 320 CSS-pixel viewport, the document width was 320 pixels and horizontal overflow was absent. Zoom settings and other viewport/device combinations were not tested.</td>
+            </tr>
+            <tr>
+              <th scope="row">Decorative car background</th>
+              <td class="status pass">PASS - ASSET CHECK</td>
+              <td>The Formula One car CSS background is configured and its local JPEG returned HTTP 200. The driver portrait also returned HTTP 200 and has a text alternative. This does not verify text contrast over every background-image region.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Not assessed</h2>
+      <ul>
+        <li>Contrast of hero, branding, footer, and other text over every pixel of the photographic background.</li>
+        <li>Screen-reader announcements, screen-reader link-list behavior, speech-input operation, or other assistive-technology combinations.</li>
+        <li>Full-page keyboard traversal, focus obscuration in all layouts, 200%/400% zoom, and the complete WCAG 2.2 AA success-criterion set.</li>
+        <li>An automated WCAG scanner or a human accessibility audit.</li>
+      </ul>
+      <p>For the full verification log, see the <a href="test-report.html">test results report</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Accessibility findings are limited to the page state and checks described in this report.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beyond The Grid - Test Results</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17212b;
+      --muted: #43515e;
+      --line: #c4cbd2;
+      --panel: #f3f6f8;
+      --link: #0756a5;
+      --pass: #14532d;
+      --fail: #8a1c13;
+      --note: #654300;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: var(--ink);
+      font: 1rem/1.6 system-ui, sans-serif;
+    }
+    a { color: var(--link); }
+    a:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      padding: .5rem;
+      background: #fff;
+    }
+    .skip-link:focus { left: 1rem; top: 1rem; z-index: 1; }
+    header, main, footer { width: min(100% - 2rem, 76rem); margin-inline: auto; }
+    header { padding-block: 2rem 1rem; }
+    main { padding-bottom: 3rem; }
+    h1 { margin-block: .2rem .7rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    h2 { margin-top: 2rem; }
+    .eyebrow { color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .summary, .note { padding: 1rem; border-left: .3rem solid #384b5c; background: var(--panel); }
+    .status { font-weight: 800; white-space: nowrap; }
+    .pass { color: var(--pass); }
+    .fail { color: var(--fail); }
+    .inconclusive { color: var(--note); }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    caption { padding: .75rem 0; text-align: left; font-weight: 700; }
+    th, td { padding: .75rem; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--panel); }
+    code { overflow-wrap: anywhere; }
+    footer { padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--muted); }
+    @media print {
+      a { color: inherit; }
+      .skip-link, nav { display: none; }
+      header, main, footer { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to report</a>
+  <header>
+    <p class="eyebrow">Beyond The Grid</p>
+    <h1>Test results</h1>
+    <p>Verification of the generated dashboard after adding the confirmed 2027 driver profile and auto-refreshing preview.</p>
+    <nav aria-label="Related project pages">
+      <a href="beyond_the_grid/index.html">Open the app</a> |
+      <a href="playwright-tests.js">View Playwright test code</a> |
+      <a href="accessibility-report.html">Read the accessibility report</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section aria-labelledby="summary-heading">
+      <h2 id="summary-heading">Summary</h2>
+      <p class="summary">The app regenerated successfully. Browser checks confirmed the four dashboard sections, the officially confirmed 2027 driver profile, local image assets, keyboard controls, responsive width, and preview version endpoint. The first contrast measurements exposed two failures; the colors were adjusted and the measurements passed on retest.</p>
+    </section>
+
+    <section aria-labelledby="results-heading">
+      <h2 id="results-heading">Checks and results</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>All checks performed during this work</caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Result</th>
+              <th scope="col">Evidence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Refresh after shared-renderer refactor</th>
+              <td class="status pass">PASS</td>
+              <td><code>python "Beyond the Grid.py" --refresh</code> exited successfully and wrote <code>beyond_the_grid/index.html</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Static diagnostics after refactor</th>
+              <td class="status pass">PASS</td>
+              <td>Pylance reported no errors in the Python generator or generated HTML.</td>
+            </tr>
+            <tr>
+              <th scope="row">Dashboard section interactions</th>
+              <td class="status pass">PASS</td>
+              <td>Browser checks rendered 6 F1 news cards, one officially confirmed 2027 driver profile, the circuit-notes copy, and all 24 calendar cards. The driver section labels the lineup incomplete; each calendar card had an event link, from Bahrain to Abu Dhabi.</td>
+            </tr>
+            <tr>
+              <th scope="row">Initial sampled text contrast</th>
+              <td class="status fail">FAIL - FIXED</td>
+              <td>Before the color adjustment, calendar links measured 4.49:1 and selected buttons measured 3.45:1. Both were below the 4.5:1 WCAG AA threshold for normal text.</td>
+            </tr>
+            <tr>
+              <th scope="row">Refresh after accessibility adjustments</th>
+              <td class="status pass">PASS</td>
+              <td>The generator ran again after the contrast and descriptive-link-name changes and wrote the updated app successfully.</td>
+            </tr>
+            <tr>
+              <th scope="row">Final static diagnostics</th>
+              <td class="status pass">PASS</td>
+              <td>Pylance again reported no errors in <code>Beyond the Grid.py</code> or <code>beyond_the_grid/index.html</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Saved Playwright suite - first run</th>
+              <td class="status fail">3 PASS, 2 FAIL</td>
+              <td>The first run exposed two test-harness mistakes: a browser-side check referenced a Node variable, and the test expected the test report to lack a skip link. Both assertions were corrected; neither failure indicated an app defect.</td>
+            </tr>
+            <tr>
+              <th scope="row">Saved Playwright suite - corrected run</th>
+              <td class="status pass">5 PASS, 0 FAIL</td>
+              <td><code>node --test playwright-tests.js</code> passed all five tests for section content, keyboard and accessibility behavior, contrast, responsive reflow, both local image assets, the preview version endpoint, and both report documents.</td>
+            </tr>
+            <tr>
+              <th scope="row">Diagnostics including test code</th>
+              <td class="status pass">PASS</td>
+              <td>Pylance reported no errors in <code>playwright-tests.js</code>, the app generator and output, or either report.</td>
+            </tr>
+            <tr>
+              <th scope="row">Report HTML documents</th>
+              <td class="status pass">PASS</td>
+              <td>Both reports opened directly as local HTML. Each had English language metadata, a title, main landmark, and captioned results table; neither overflowed at 320 pixels. The accessibility report also has a skip link.</td>
+            </tr>
+            <tr>
+              <th scope="row">Final browser interactions and content</th>
+              <td class="status pass">PASS</td>
+              <td>Enter selected “Drivers”; Space selected “Circuit notes”; the calendar rendered 24 cards and news rendered 6. The driver card's image loaded, has descriptive alternative text, and links to the team confirmation and image credit.</td>
+            </tr>
+            <tr>
+              <th scope="row">Final sampled contrast and keyboard focus</th>
+              <td class="status pass">PASS</td>
+              <td>Calendar link contrast measured 5.98:1; selected and hovered button contrast measured 5.80:1. The keyboard-focused navigation button matched <code>:focus-visible</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row">Narrow viewport and background asset</th>
+              <td class="status pass">PASS</td>
+              <td>At a 320 CSS-pixel viewport, document width was 320 pixels with no horizontal overflow. Both local images returned HTTP 200 as JPEG: the car background (132,861 bytes) and Max Verstappen portrait (73,069 bytes). The preview version endpoint also returned HTTP 200.</td>
+            </tr>
+            <tr>
+              <th scope="row">Report paths on app preview server</th>
+              <td class="status inconclusive">NOT SERVED</td>
+              <td>The preview server returned 404 for root-level report URLs because it serves the generated app folder. Both reports were opened and checked directly from their local file URLs instead.</td>
+            </tr>
+            <tr>
+              <th scope="row">One parallel browser probe</th>
+              <td class="status inconclusive">INCONCLUSIVE</td>
+              <td>A concurrent probe lost its browser execution context during a page reload. It was not counted as a pass; the relevant checks were rerun sequentially and passed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits-heading">
+      <h2 id="limits-heading">Scope and limitations</h2>
+      <ul>
+        <li>The dedicated browser suite is <a href="playwright-tests.js">available as source</a> and was run; no separate unit-test suite or third-party automated accessibility scanner was used.</li>
+        <li>Browser checks validate the generated page and tested interactions; they do not independently verify every 2027 schedule fact or every external destination.</li>
+        <li>Accessibility coverage and its remaining limitations are described in the <a href="accessibility-report.html">separate accessibility report</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>Test results for the local Beyond The Grid project. Browser checks used the running local preview.</p>
+  </footer>
+</body>
+</html>
